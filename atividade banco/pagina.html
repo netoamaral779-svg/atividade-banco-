@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let saldo = 0;
+let opcao = "";
+
+while (opcao !== "4") {
+    opcao = prompt(
+        "==== MENU CAIXA ELETRÔNICO ====\n" +
+        "1 - Depositar\n" +
+        "2 - Sacar\n" +
+        "3 - Consultar Saldo\n" +
+        "4 - Sair"
+    );
+
+    if (opcao === "1") {
+        let valor = parseFloat(prompt("Digite o valor para depositar:"));
+        if (!isNaN(valor) && valor > 0) {
+            saldo += valor;
+            alert("Depósito de R$ " + valor.toFixed(2) + " realizado com sucesso!");
+        } else {
+            alert("Valor inválido!");
+        }
+    } 
+    else if (opcao === "2") {
+        let valor = parseFloat(prompt("Digite o valor para sacar:"));
+        if (!isNaN(valor) && valor > 0) {
+            if (valor <= saldo) {
+                saldo -= valor;
+                alert("Saque de R$ " + valor.toFixed(2) + " realizado com sucesso!");
+            } else {
+                alert("Saldo insuficiente!");
+            }
+        } else {
+            alert("Valor inválido!");
+        }
+    } 
+    else if (opcao === "3") {
+        alert("Seu saldo atual é: R$ " + saldo.toFixed(2));
+    } 
+    else if (opcao === "4") {
+        alert("Obrigado por usar o caixa eletrônico!");
+    } 
+    else {
+        alert("Opção inválida! Tente novamente.");
+    }
+}
+    </script>
+</body>
+</html>
